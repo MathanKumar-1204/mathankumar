@@ -16,6 +16,7 @@ import CertificationsSection from "./components/CertificationsSection";
 import AchievementsSection from "./components/AchievementsSection";
 import EducationSection from "./components/EducationSection";
 import GitHubSection from "./components/GitHubSection";
+import LeetCodeSection from "./components/LeetCodeSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import ProjectDetails from "./components/ProjectDetail";
@@ -98,6 +99,7 @@ const PortfolioLanding = () => {
         <AchievementsSection />
         <EducationSection />
         <GitHubSection />
+        <LeetCodeSection />
         <ContactSection />
       </main>
 

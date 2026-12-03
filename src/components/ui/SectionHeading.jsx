@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { fadeUpVariant, lineDrawVariant, VIEWPORT_ONCE } from "../../theme/motionVariants";
 
-const SectionHeading = ({ eyebrow, title, subtitle, align = "left" }) => {
+const SectionHeading = ({ eyebrow, number, title, subtitle, align = "left" }) => {
   const isCenter = align === "center";
 
   return (
@@ -20,6 +20,11 @@ const SectionHeading = ({ eyebrow, title, subtitle, align = "left" }) => {
             isCenter ? "justify-center" : ""
           }`}
         >
+          {number && (
+            <span className="font-mono text-xs font-semibold text-[#E0C58F]/80 px-2 py-0.5 rounded bg-[#211D26] border border-[#C6A76B]/25">
+              {number}
+            </span>
+          )}
           <span className="h-px w-6 bg-[#C6A76B]" aria-hidden="true" />
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C6A76B]">
             {eyebrow}

@@ -14,6 +14,7 @@ import {
 import { HERO_CONTENT, PERSONAL_INFO } from "../data/portfolioData";
 import { EASE_OUT_EXPO } from "../theme/motionVariants";
 import { downloadResume } from "../utils/resumeDownload";
+import Magnetic from "./ui/Magnetic";
 
 const Hero = () => {
   const { scrollY } = useScroll();
@@ -130,24 +131,28 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.48, ease: EASE_OUT_EXPO }}
             className="flex flex-wrap items-center gap-4 pt-1"
           >
-            <a
-              href="#projects"
-              onClick={scrollToProjects}
-              data-cursor="Explore"
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C6A76B] to-[#E0C58F] text-[#17151B] font-semibold text-sm shadow-gold-glow hover:brightness-105 transition-all duration-200 active:scale-[0.98]"
-            >
-              <span>Explore My Work</span>
-              <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </a>
+            <Magnetic>
+              <a
+                href="#projects"
+                onClick={scrollToProjects}
+                data-cursor="Explore"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C6A76B] to-[#E0C58F] text-[#17151B] font-semibold text-sm shadow-gold-glow hover:brightness-105 transition-all duration-200 active:scale-[0.98]"
+              >
+                <span>Explore My Work</span>
+                <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+            </Magnetic>
 
-            <button
-              type="button"
-              onClick={downloadResume}
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#211D26] border border-[#C6A76B]/30 text-[#F4F0F5] font-medium text-sm hover:border-[#C6A76B] hover:bg-[#29232F] transition-all duration-200 active:scale-[0.98]"
-            >
-              <Download className="w-4 h-4 text-[#C6A76B]" />
-              <span>Download Resume</span>
-            </button>
+            <Magnetic>
+              <button
+                type="button"
+                onClick={downloadResume}
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#211D26] border border-[#C6A76B]/30 text-[#F4F0F5] font-medium text-sm hover:border-[#C6A76B] hover:bg-[#29232F] transition-all duration-200 active:scale-[0.98]"
+              >
+                <Download className="w-4 h-4 text-[#C6A76B]" />
+                <span>Download Resume</span>
+              </button>
+            </Magnetic>
 
             <div className="flex items-center gap-2.5 sm:ml-2">
               <a

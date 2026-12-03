@@ -13,11 +13,9 @@ import SectionHeading from "./ui/SectionHeading";
 import { CERTIFICATIONS_DATA } from "../data/portfolioData";
 import { SECTION_SPACING } from "../theme/designTokens";
 import {
-  staggerContainerVariant,
-  staggerItemVariant,
   modalBackdropVariant,
   modalPanelVariant,
-  VIEWPORT_ONCE,
+  EASE_OUT_EXPO,
 } from "../theme/motionVariants";
 
 const INITIAL_VISIBLE = 6;
@@ -69,22 +67,25 @@ const CertificationsSection = () => {
     <section id="certifications" className={SECTION_SPACING}>
       <SectionHeading
         eyebrow="Credentials"
+        number="05"
         title="Verified Certifications"
         subtitle="Industry, academic, and competition credentials across database systems, cloud computing, React architecture, generative AI, and algorithms."
       />
 
-      <motion.div
-        variants={staggerContainerVariant}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT_ONCE}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {visibleCertificates.map((cert, idx) => (
           <motion.button
             key={cert.id}
             type="button"
-            variants={staggerItemVariant}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{
+              duration: 0.45,
+              delay: Math.min((idx % 6) * 0.05, 0.25),
+              ease: EASE_OUT_EXPO,
+            }}
+            whileHover={{ y: -4 }}
             onClick={() => setSelectedIndex(idx)}
             data-cursor="View"
             className="group text-left rounded-2xl bg-[#211D26] border border-[#A995B8]/18 hover:border-[#C6A76B]/60 overflow-hidden transition-all duration-300 shadow-lg hover:shadow-gold-glow"
@@ -118,7 +119,7 @@ const CertificationsSection = () => {
             </div>
           </motion.button>
         ))}
-      </motion.div>
+      </div>
 
       {/* Show More / Show Less Toggle */}
       {CERTIFICATIONS_DATA.length > INITIAL_VISIBLE && (

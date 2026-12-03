@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useRef } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { FolderOpen, ArrowUpRight, Sparkles, AlertCircle } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import {
@@ -24,13 +24,46 @@ const PHOTO_OFFSETS = [
 
 const ProjectFolderCard = ({ folder, projects, onOpen }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef(null);
+  const rotateX = useMotionValue(0);
+  const rotateY = useMotionValue(0);
+  const springRotateX = useSpring(rotateX, { stiffness: 220, damping: 24 });
+  const springRotateY = useSpring(rotateY, { stiffness: 220, damping: 24 });
+
   const previewProjects = projects.slice(0, 3);
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rotateX.set(-py * 7);
+    rotateY.set(px * 7);
+  };
+
+  const handleMouseLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
 
   return (
     <motion.div
+      ref={cardRef}
       variants={staggerItemVariant}
       onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
+      onHoverEnd={() => {
+        setIsHovered(false);
+        handleMouseLeave();
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        perspective: 1000,
+        rotateX: springRotateX,
+        rotateY: springRotateY,
+        transformStyle: "preserve-3d",
+      }}
       className="relative group"
     >
       <button
