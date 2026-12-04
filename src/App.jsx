@@ -1,124 +1,80 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { MotionConfig, AnimatePresence } from "framer-motion";
-import { getDocs } from "firebase/firestore";
-import { db, collection } from "./firebase";
+import { useEffect } from "react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import "./index.css";
 
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Highlights from "./components/Highlights";
-import AboutSection from "./components/AboutSection";
-import ExperienceTimeline from "./components/ExperienceTimeline";
-import ProjectsSection from "./components/ProjectsSection";
-import SkillsSection from "./components/SkillsSection";
-import CertificationsSection from "./components/CertificationsSection";
-import AchievementsSection from "./components/AchievementsSection";
-import EducationSection from "./components/EducationSection";
-import GitHubSection from "./components/GitHubSection";
-import LeetCodeSection from "./components/LeetCodeSection";
-import ContactSection from "./components/ContactSection";
-import Footer from "./components/Footer";
-import ProjectDetails from "./components/ProjectDetail";
+import SmoothScroll, { useLenis } from "./motion/SmoothScroll";
+import { ScrollTrigger } from "./motion/gsap";
+import { ProjectsContext, slugify, useProjectStore, useProjects } from "./data/projects";
 
-import AmbientBackground from "./components/ui/AmbientBackground";
-import ScrollProgress from "./components/ui/ScrollProgress";
-import CustomCursor from "./components/ui/CustomCursor";
-import LoaderScreen from "./components/ui/LoaderScreen";
+import Nav from "./components/layout/Nav";
+import Footer from "./components/layout/Footer";
+import Home from "./pages/Home";
+import CaseStudy from "./pages/CaseStudy";
+import Category from "./pages/Category";
+import NotFound from "./pages/NotFound";
 
-const PortfolioLanding = () => {
-  const [showLoader, setShowLoader] = useState(true);
-  const [projects, setProjects] = useState(() => {
-    try {
-      const cached = localStorage.getItem("projects");
-      return cached ? JSON.parse(cached) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [isLoadingProjects, setIsLoadingProjects] = useState(projects.length === 0);
-  const [firebaseError, setFirebaseError] = useState("");
+/** Old links used /project/<Firestore id>; send them to the new slug. */
+function LegacyProjectRedirect() {
+  const { id } = useParams();
+  const { projects, status } = useProjectStore();
+  const decoded = decodeURIComponent(id || "");
+  const match = projects.find((p) => p.id === decoded || p.slug === slugify(decoded));
+  if (match) return <Navigate to={`/work/${match.slug}`} replace />;
+  if (status === "loading") return <main id="main" className="min-h-screen" />;
+  return <Navigate to={`/work/${slugify(decoded)}`} replace />;
+}
 
-  const fetchProjects = useCallback(async () => {
-    try {
-      const projectCollection = collection(db, "projects");
-      const snapshot = await getDocs(projectCollection);
-      const data = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-        TechStack: doc.data().TechStack || [],
-        Features: doc.data().Features || [],
-      }));
-
-      if (data.length > 0) {
-        setProjects(data);
-        setFirebaseError("");
-        localStorage.setItem("projects", JSON.stringify(data));
-      }
-    } catch (err) {
-      console.error("Error fetching projects from Firestore:", err);
-      if (projects.length === 0) {
-        setFirebaseError(
-          "Unable to reach Firestore right now. Please check your connection or try again shortly."
-        );
-      }
-    } finally {
-      setIsLoadingProjects(false);
-    }
-  }, [projects.length]);
-
+/** Each new page starts at the top, except history pops on the homepage. */
+function RouteScrollReset() {
+  const { pathname } = useLocation();
+  const lenis = useLenis();
   useEffect(() => {
-    fetchProjects();
-  }, [fetchProjects]);
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+  useEffect(() => {
+    if (pathname === "/") return; // Home restores its own position
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+    // New page, new layout: let ScrollTrigger measure again after paint
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [pathname, lenis]);
+  return null;
+}
 
+function Shell() {
+  const store = useProjects();
   return (
-    <div className="relative min-h-screen bg-[#17151B] text-[#F4F0F5]">
-      <AnimatePresence mode="wait">
-        {showLoader && (
-          <LoaderScreen key="loader" onComplete={() => setShowLoader(false)} />
-        )}
-      </AnimatePresence>
-
-      <AmbientBackground />
-      <CustomCursor />
-      <ScrollProgress />
-      <Navbar />
-
-      <main className="relative z-10">
-        <Hero />
-        <Highlights projectCount={projects.length} />
-        <AboutSection />
-        <ExperienceTimeline />
-        <ProjectsSection
-          projects={projects}
-          isLoading={isLoadingProjects}
-          error={firebaseError}
-        />
-        <SkillsSection projects={projects} />
-        <CertificationsSection />
-        <AchievementsSection />
-        <EducationSection />
-        <GitHubSection />
-        <LeetCodeSection />
-        <ContactSection />
-      </main>
-
+    <ProjectsContext.Provider value={store}>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <RouteScrollReset />
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:category" element={<Category />} />
+        <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="/project/:id" element={<LegacyProjectRedirect />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<PortfolioLanding />} />
-          <Route path="/project/:id" element={<ProjectDetails />} />
-        </Routes>
-      </BrowserRouter>
-    </MotionConfig>
+    </ProjectsContext.Provider>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <SmoothScroll>
+        <Shell />
+      </SmoothScroll>
+    </BrowserRouter>
+  );
+}

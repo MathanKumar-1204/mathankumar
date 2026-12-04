@@ -2,113 +2,308 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------
+   Design tokens. Colour values are the original portfolio palette.
+   ------------------------------------------------------------------ */
 :root {
-  --bg-primary: #17151b;
-  --bg-secondary: #211d26;
-  --bg-card: #29232f;
-  --accent-purple: #76627f;
-  --accent-lavender: #a995b8;
-  --accent-gold: #c6a76b;
-  --accent-gold-light: #e0c58f;
-  --text-primary: #f4f0f5;
-  --text-secondary: #aaa2af;
-  --text-muted: #77717e;
-  --border-gold: rgba(198, 167, 107, 0.18);
-  --border-purple: rgba(169, 149, 184, 0.14);
+  --ink: #17151b;
+  --ink-raised: #211d26;
+  --ink-high: #29232f;
+  --violet: #76627f;
+  --lavender: #a995b8;
+  --gold: #c6a76b;
+  --gold-light: #e0c58f;
+  --ivory: #f4f0f5;
+  --silver: #aaa2af;
+  --ash: #77717e;
+
+  --rule: var(--ink-high);
+  --gutter: clamp(20px, 6vw, 112px);
+  --nav-h: 72px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: "Mona Sans", system-ui, sans-serif;
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
-    overflow-x: hidden;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background: var(--ink);
+    color: var(--ivory);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: rgba(198, 167, 107, 0.3);
+    color: var(--gold-light);
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  h4 {
+    font-weight: 600;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  *:focus-visible {
-    outline: 2px solid var(--accent-gold);
-    outline-offset: 2px;
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
-/* Subtle noise texture overlay */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+@layer components {
+  /* Page frame: gutters scale with viewport; 12-col grid lives inside */
+  .frame {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* Variable-width display type. --wdth is animated by GSAP. */
+  .display {
+    --wdth: 100;
+    font-family: "Mona Sans", system-ui, sans-serif;
+    font-variation-settings: "wdth" var(--wdth);
+    font-stretch: calc(var(--wdth) * 1%);
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+
+  /* Long-form reading text */
+  .prose-read {
+    font-family: "Newsreader", Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--silver);
+    max-width: 65ch;
+  }
+
+  /* Small technical tokens (stack names, dates, paths) */
+  .token {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    color: var(--lavender);
+  }
+
+  /* Section title: quiet, sentence case, sits on the grid */
+  .section-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--silver);
+    letter-spacing: 0;
+  }
+
+  .rule {
+    border-color: var(--rule);
+  }
+
+  /* Text link with a drawn underline */
+  .link {
+    position: relative;
+    color: var(--ivory);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 0.25s var(--ease-out), background-size 0.35s var(--ease-out);
+  }
+  .link:hover {
+    color: var(--gold-light);
+  }
+
+  .link-quiet {
+    background-size: 0% 1px;
+  }
+  .link-quiet:hover,
+  .link-quiet:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Buttons: primary is the only filled gold element on a page */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 2px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out),
+      border-color 0.25s var(--ease-out);
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+  }
+  .btn-ghost {
+    border: 1px solid var(--ink-high);
+    color: var(--ivory);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 16px;
+    top: -60px;
+    z-index: 200;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 10px 16px;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
 }
 
-/* Fine architectural grid */
-.bg-architectural-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(169, 149, 184, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(169, 149, 184, 0.045) 1px,
-      transparent 1px
-    );
-  background-size: 48px 48px;
+@layer components {
+  .exp-node.is-on {
+    background-color: var(--gold);
+    border-color: var(--gold);
+  }
 }
 
-/* Custom Scrollbar */
+/* Project folders: papers rise out of the folder on hover / keyboard focus */
+@layer components {
+  .folder {
+    perspective: 1200px;
+  }
+  .folder-paper {
+    transform: translate3d(0, 6%, 0) rotate(0deg) scale(0.9);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i) * 40ms);
+  }
+  .folder-front {
+    transform-origin: 50% 100%;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .folder:hover .folder-paper,
+  .folder:focus-visible .folder-paper {
+    transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--fr)) scale(1);
+  }
+  .folder:hover .folder-front,
+  .folder:focus-visible .folder-front {
+    transform: rotateX(-24deg);
+  }
+  @media (hover: none) {
+    .folder-paper {
+      transform: translate3d(calc(var(--fx) * 0.4), 4%, 0) rotate(calc(var(--fr) * 0.5)) scale(0.92);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .folder-paper,
+    .folder-front {
+      transition: none;
+    }
+  }
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.ach-detail {
+  animation: detail-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer utilities {
+  .clip-reveal {
+    clip-path: inset(0 0 0 0);
+  }
+  .mask-line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.06em;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #17151b;
+  background: var(--ink);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(118, 98, 127, 0.45);
-  border-radius: 9999px;
-  border: 1px solid rgba(198, 167, 107, 0.2);
+  background: var(--ink-high);
+  border: 2px solid var(--ink);
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(198, 167, 107, 0.55);
+  background: var(--violet);
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Custom cursor hiding on fine pointer devices only when active */
-@media (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active [role="button"] {
-    cursor: none !important;
+    scroll-behavior: auto !important;
   }
 }

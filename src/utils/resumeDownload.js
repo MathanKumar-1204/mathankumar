@@ -1,4 +1,4 @@
-import resumePdf from "../Pages/Mathan Kumar.pdf";
+import resumePdf from "../assets/resume.pdf";
 
 export function downloadResume() {
   const link = document.createElement("a");
