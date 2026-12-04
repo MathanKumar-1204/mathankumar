@@ -20,3 +20,10 @@ node_modules
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only folders (not part of the site)
+.claude/
+.agents/
+# Source frames for the hero film; the compressed copies live in public/sequence
+images/
+mobile_images/
