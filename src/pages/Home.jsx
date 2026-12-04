@@ -45,7 +45,7 @@ export default function Home() {
   const fieldLayer = useRef(null);
 
   useEffect(() => {
-    document.title = "G. Mathan Kumar | Software Engineer & AI Developer";
+    document.title = "G. Mathan Kumar";
   }, []);
 
   // Drive the field from scroll across About, after the hero film ends
