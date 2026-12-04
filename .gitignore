@@ -27,3 +27,6 @@ node_modules
 # Source frames for the hero film; the compressed copies live in public/sequence
 images/
 mobile_images/
+
+# Build output; Vercel builds the site from source
+dist/
