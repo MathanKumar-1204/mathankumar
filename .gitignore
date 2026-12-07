@@ -30,3 +30,6 @@ mobile_images/
 
 # Build output; Vercel builds the site from source
 dist/
+
+# GitHub profile README (lives in its own repo, MathanKumar-1204/MathanKumar-1204)
+github-profile/

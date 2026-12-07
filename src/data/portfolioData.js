@@ -10,7 +10,7 @@ export const PERSONAL_INFO = {
   github: "https://github.com/MathanKumar-1204",
   leetcode: "https://leetcode.com/u/mathanmsecit/",
   githubUsername: "MathanKumar-1204",
-  portfolioUrl: "https://mathankumar-henna.vercel.app/",
+  portfolioUrl: "https://mathankumarg.vercel.app/",
   availability: "Open to Software Engineering & AI Roles",
 };
 

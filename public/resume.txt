@@ -1,0 +1,227 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Harshibar
+% Based off of: https://github.com/jakeryang/resume
+% License : MIT
+%
+% ATS NOTES (read before compiling)
+% 1. In Overleaf, set Menu > Compiler to "pdfLaTeX". The glyphtounicode
+%    lines below only work with pdfLaTeX; they make bullets, dashes and
+%    apostrophes come out as real text when an ATS parses the PDF.
+% 2. No icons in the header: ATS reads icon fonts as junk words.
+% 3. Links are written out as text, so ATS and printouts can see them.
+% 4. Lines marked "% TODO" are where a real number would make the bullet
+%    much stronger. Add one only if it is true.
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% Helvetica-style font, with T1 encoding so text extracts cleanly
+\usepackage{tgheros}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage[T1]{fontenc}
+
+% Map every glyph to a real Unicode character (pdfLaTeX only)
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={G Mathan Kumar - Software Engineer Resume},
+  pdfauthor={G Mathan Kumar},
+  pdfsubject={Resume},
+  pdfkeywords={Software Engineer, Full Stack Developer, AI Engineer, RAG, LLM, Next.js, React, Python, PostgreSQL, GCP}
+}
+
+% light-grey
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{.08}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins to fit single page precisely
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% sans serif sections
+\titleformat{\section}{
+    \bfseries \raggedright \large
+}{}{0em}{}[\color{light-grey} {\titlerule[1.2pt]}]
+% One rhythm for the whole page: 9pt above every heading, 5pt below
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & {\color{dark-grey}\small #2}\vspace{1pt}\\
+      \textit{\small #3} & {\color{dark-grey} \small #4}\\
+    \end{tabular*}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & {\color{dark-grey}\small #2} \\
+    \end{tabular*}
+}
+
+% Separator that extracts as a plain "|" character
+\newcommand{\sep}{\hspace{6pt}\textbar\hspace{6pt}}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=4pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, topsep=2pt, partopsep=0pt, parsep=0pt, itemsep=1.5pt, label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+\color{text-grey}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge G MATHAN KUMAR} \\ \vspace{4pt}
+    \small
+    Software Engineer \textbar{} AI \& Full Stack Developer \\ \vspace{3pt}
+    Chennai, India \sep +91 6369770514 \sep \href{mailto:mathanmsecit@gmail.com}{mathanmsecit@gmail.com} \\[3pt]
+    \href{https://mathankumarg.vercel.app}{mathankumarg.vercel.app} \sep
+    \href{https://www.linkedin.com/in/mathankumarg04/}{linkedin.com/in/mathankumarg04} \sep
+    \href{https://github.com/MathanKumar-1204}{github.com/MathanKumar-1204}
+    \\ \vspace{-4pt}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{SUMMARY}
+\small{Software Engineer shipping production RAG chatbots, AI voice and messaging automation on Google Cloud, and full-stack products with Next.js, React, Python and PostgreSQL. 1st place at Hackintym '24.}
+
+%-----------EXPERIENCE-----------
+\section{WORK EXPERIENCE}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Strategyfox}{Apr 2026 - Sep 2026}
+      {Software Engineer}{Chennai, India}
+      \resumeItemListStart
+        % TODO: add scale, e.g. "handling N queries/month" or "cutting manual support by N%"
+        \resumeItem{Built and deployed multimodal \textbf{RAG pipelines} and \textbf{AI chatbots} on \textbf{Google Cloud (GCP)}, using vector search to resolve customer queries automatically.}
+        % TODO: add volume, e.g. "N calls/day" or "N automated workflows"
+        \resumeItem{Automated real-time voice calls and messaging workflows by integrating \textbf{ElevenLabs}, \textbf{Exotel} and \textbf{Brevo}.}
+        \resumeItem{Built 3D WebGL experiences with \textbf{Three.js}, full-stack apps with \textbf{PostgreSQL} and \textbf{Groq} LLMs, and custom \textbf{Shopify Liquid} themes.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Simplzone}{May 2025 - Mar 2026}
+      {Software Engineering Intern}{Chennai, India}
+      \resumeItemListStart
+        % TODO: who used it? e.g. "for N businesses" or "N users"
+        \resumeItem{Built a Zoho Books-style finance dashboard with \textbf{Next.js}, \textbf{MongoDB} and \textbf{Zod}, covering invoices, purchase orders and sales orders.}
+        % TODO: name the platforms and add a result, e.g. "load time from Xs to Ys"
+        \resumeItem{Developed responsive e-commerce web applications with end-to-end database integration and schema-based data validation.}
+        % TODO (optional): a third bullet on something you owned end to end
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{PROJECTS}
+    \resumeSubHeadingListStart
+        \resumeProjectHeading
+          {\textbf{Multimodal Medical AI} \textbar{} \emph{ViT, ClinicalBERT, Next.js, PostgreSQL}}{\href{https://github.com/MathanKumar-1204/intern-second}{github.com/MathanKumar-1204/intern-second}}
+          \resumeItemListStart
+            % TODO: add model accuracy / F1 and dataset size if you have them
+            \resumeItem{Built skin-disease detection combining a \textbf{Vision Transformer (ViT)} on lesion images with \textbf{ClinicalBERT} on symptoms; routes high-severity cases to real-time doctor chat.}
+          \resumeItemListEnd
+
+        \resumeProjectHeading
+          {\textbf{BrainDocs} \textbar{} \emph{Flask, Pinecone, Supabase, Groq}}{\href{https://github.com/MathanKumar-1204/braindocs}{github.com/MathanKumar-1204/braindocs}}
+          \resumeItemListStart
+            \resumeItem{Built a multi-tenant \textbf{RAG} platform that turns user-uploaded documents into custom AI chatbots, with semantic retrieval, private access, chat analytics and PDF export.}
+          \resumeItemListEnd
+
+        \resumeProjectHeading
+          {\textbf{LLM Fine-Tuning} \textbar{} \emph{Python, Hugging Face Transformers}}{}
+          \resumeItemListStart
+            % TODO: name the method (full / LoRA / QLoRA), dataset size and the metric you evaluated
+            \resumeItem{Fine-tuned the \textbf{Falcon-7B} large language model for domain-specific text generation on an ISRO use case, building the data preprocessing, training and evaluation pipelines.}
+          \resumeItemListEnd
+
+        \resumeProjectHeading
+          {\textbf{Invoblock} \textbar{} \emph{Next.js, Solidity, Web3.js}}{\href{https://github.com/MathanKumar-1204/invoblock}{github.com/MathanKumar-1204/invoblock}}
+          \resumeItemListStart
+            \resumeItem{Built a blockchain platform that tokenizes MSME invoices so investors can buy them, giving small businesses faster access to cash.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+% Keep only skills you can discuss for 5 minutes in an interview.
+\section{TECHNICAL SKILLS}
+ \begin{itemize}[leftmargin=0in, label={}, topsep=0pt, partopsep=0pt]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript, JavaScript, Java, C, SQL, HTML/CSS, Liquid}\vspace{2pt} \\
+     \textbf{Frontend}{: React, Next.js, Three.js (WebGL), Tailwind CSS, Flutter}\vspace{2pt} \\
+     \textbf{Backend}{: Node.js, Express, Flask, FastAPI, Django, REST APIs}\vspace{2pt} \\
+     \textbf{AI \& ML}{: Generative AI, LLMs, RAG, Fine-Tuning, Hugging Face, PyTorch, TensorFlow, Scikit-learn}\vspace{2pt} \\
+     \textbf{Databases}{: PostgreSQL, MongoDB, MySQL, Supabase, Pinecone (vector database)}\vspace{2pt} \\
+     \textbf{Cloud \& Tools}{: Google Cloud Platform (GCP), Vercel, Docker, Git, GitHub, Postman, Shopify}\vspace{2pt} \\
+     \textbf{Spoken Languages}{: English (fluent), Tamil (fluent), Hindi (intermediate), Japanese (basic)}
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Meenakshi Sundararajan Engineering College, Chennai}{2022 - 2026}
+      {Bachelor of Technology in Information Technology}{CGPA: 8.9 / 10}
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{CERTIFICATIONS}
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}l}
+  \small \textbullet{} \textbf{DBMS (Elite)} - NPTEL, IIT Kharagpur & \small \textbullet{} \textbf{AWS Cloud Practitioner Essentials (course)} - AWS \\
+  \small \textbullet{} \textbf{Programming in Java} - NPTEL, IIT Kharagpur & \small \textbullet{} \textbf{Enhance Reactive Apps with Advanced React} - Infosys \\
+  \small \textbullet{} \textbf{Generative AI Foundations} - Infosys Springboard & \small \textbullet{} \textbf{Postman API Fundamentals Student Expert} - Postman \\
+\end{tabular*}}
+
+%-----------ACHIEVEMENTS-----------
+\section{ACHIEVEMENTS \& LEADERSHIP}
+% TODO: if space allows, add the team count to Hackintym, e.g. "(1st of 60 teams)"
+{\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}l}
+  \small \textbullet{} \textbf{1st Place} - Hackintym '24 Hackathon & \small \textbullet{} \textbf{3rd Place} - National Paper Presentation, RMK College \\
+  \small \textbullet{} \textbf{Finalist} - Walmart Sparkathon, Sustain-AI-Thon, Hack \$ Day & \small \textbullet{} \textbf{Web Development Lead} - College symposium platform \\
+\end{tabular*}}
+
+%-------------------------------------------
+\end{document}

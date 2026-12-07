@@ -10,6 +10,8 @@ import { FOCUS_AREAS } from "../field/fieldModel";
 
 const degree = EDUCATION_DATA[0];
 const firstPlace = ACHIEVEMENTS_DATA.find((a) => a.award === "First Place");
+const thirdPlace = ACHIEVEMENTS_DATA.find((a) => a.award === "Third Place");
+const finalists = ACHIEVEMENTS_DATA.filter((a) => a.award === "Finalist");
 
 const FACTS = [
   {
@@ -22,7 +24,14 @@ const FACTS = [
   },
   {
     term: "Recognition",
-    detail: firstPlace ? `${firstPlace.award}, ${firstPlace.event}.` : "",
+    detail: [
+      firstPlace && `First place at ${firstPlace.event.replace(/ Hackathon$/, "")}`,
+      thirdPlace && "third place for a paper at a national symposium",
+      finalists.length &&
+        `finalist at ${finalists.length} more hackathons, including ${finalists[0].event}`,
+    ]
+      .filter(Boolean)
+      .join("; ") + ".",
   },
 ];
 
