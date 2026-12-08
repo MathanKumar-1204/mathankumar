@@ -338,7 +338,7 @@ const PROJECT_CATEGORY_MAP = {
   "TEMPLE RUSH" : ["fullstack"],
   "REWORDLY" : ["fullstack","ai"],
   "TODO" : ["fullstack"],
-  "JOBSCOUT" : ["fullstack", "mobile"],
+  "JOB SCOUT" : ["fullstack", "mobile"],
 };
 
 export function categorizeProject(project) {
