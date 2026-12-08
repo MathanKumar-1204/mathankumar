@@ -331,6 +331,14 @@ const PROJECT_CATEGORY_MAP = {
   "MEDICAL AI": ["fullstack", "ai"],
   "MULTIMODAL MED AI": ["fullstack", "ai"],
   "DELIVERY TRACKER": ["ai"],
+  "PUZZLE" : ["fullstack"],
+  "ITSM" : ["fullstack","ai"],
+  "SAASQUATCH" : ["fullstack","ai"],
+  "SQL DUNGEON" : ["fullstack"],
+  "TEMPLE RUSH" : ["fullstack"],
+  "REWORDLY" : ["fullstack","ai"],
+  "TODO" : ["fullstack"],
+  "JOBSCOUT" : ["fullstack", "mobile"],
 };
 
 export function categorizeProject(project) {
