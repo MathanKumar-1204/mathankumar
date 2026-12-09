@@ -10,7 +10,7 @@ export const FEATURED_SLUGS = [
   "multimodal-med-ai",
   "invoblock",
   "asthra2k25",
-  "jeekart",
+  "job-scout",
   "trade",
 ];
 
