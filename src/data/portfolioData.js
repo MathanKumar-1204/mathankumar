@@ -339,6 +339,7 @@ const PROJECT_CATEGORY_MAP = {
   "REWORDLY" : ["fullstack","ai"],
   "TODO" : ["fullstack"],
   "JOB SCOUT" : ["fullstack", "mobile"],
+  "RESUME EMAILER" : ["fullstack"],
 };
 
 export function categorizeProject(project) {
